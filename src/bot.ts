@@ -116,16 +116,16 @@ async function startEllyBot() {
         promptText = await transcribeAudio(buffer);
         console.log(`Transcribed: "${promptText.substring(0, 70)}..."`);
       } else if (imageMessage) {
-        const buffer = await downloadMediaMessage(msg, 'buffer', {}, { reuploadRequest: sock.updateMediaMessage, logger });
-        if (buffer && Buffer.isBuffer(buffer) && buffer.length > CONFIG.MAX_MEDIA_BYTES) {
-          replyHelper(sock, from, 'That image is too large for me to process. Try a smaller one!');
-          return;
-        }
-        const base64Image = buffer.toString('base64');
-        const mimeType = msg.message.imageMessage?.mimetype || 'image/jpeg';
-        const caption = msg.message.imageMessage?.caption || '';
-        promptText = text || caption || "Describe this image please~";
-        imageData = { base64: base64Image, mimeType };
+        // const buffer = await downloadMediaMessage(msg, 'buffer', {}, { reuploadRequest: sock.updateMediaMessage, logger });
+        // if (buffer && Buffer.isBuffer(buffer) && buffer.length > CONFIG.MAX_MEDIA_BYTES) {
+        //   replyHelper(sock, from, 'That image is too large for me to process. Try a smaller one!');
+        //   return;
+        // }
+        // const base64Image = buffer.toString('base64');
+        // const mimeType = msg.message.imageMessage?.mimetype || 'image/jpeg';
+        // const caption = msg.message.imageMessage?.caption || '';
+        // promptText = text || caption || "Describe this image please~";
+        // imageData = { base64: base64Image, mimeType };
       } else {
         promptText = text;
       }
@@ -143,19 +143,19 @@ async function startEllyBot() {
       let reply = '';
       try {
         if (imageData) {
-          const response = await mastra.getAgent('ellyVisionAgent').generate(
-            [
-              {
-                role: 'user',
-                content: [
-                  { type: 'text', text: safeInput },
-                  { type: 'image', image: `data:${imageData.mimeType};base64,${imageData.base64}`, mimeType: imageData.mimeType },
-                ],
-              },
-            ],
-            { memory: memConfig }
-          );
-          reply = response.text;
+          // const response = await mastra.getAgent('ellyVisionAgent').generate(
+          //   [
+          //     {
+          //       role: 'user',
+          //       content: [
+          //         { type: 'text', text: safeInput },
+          //         { type: 'image', image: `data:${imageData.mimeType};base64,${imageData.base64}`, mimeType: imageData.mimeType },
+          //       ],
+          //     },
+          //   ],
+          //   { memory: memConfig }
+          // );
+          // reply = response.text;
         } else {
           const response = await mastra.getAgent('ellyAgent').generate(safeInput, { memory: memConfig });
           reply = response.text;
